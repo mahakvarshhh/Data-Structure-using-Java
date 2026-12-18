@@ -1,0 +1,153 @@
+
+import java.util.Scanner;
+
+class ArrayMenu {
+
+    static Scanner sc = new Scanner(System.in);
+    static int n;
+    static int a[];
+    static int count = 0;
+    static int k, element;
+
+    static void insert() {
+
+        if (count == n) {
+            System.out.println("Array Overflow!");
+        } else {
+            System.out.print("Enter index: ");
+            k = sc.nextInt();
+
+            if (k < 0 || k > count) {
+                System.out.println("Invalid index!");
+            } else {
+                System.out.print("Enter element: ");
+                element = sc.nextInt();
+
+                for (int i = count - 1; i >= k; i--) {
+                    a[i + 1] = a[i];
+                }
+
+                a[k] = element;
+                count++;
+
+                System.out.println("Element inserted successfully.");
+            }
+        }
+    }
+
+   static void delete() {
+
+    if (count == 0) {
+        System.out.println("Array Underflow!");
+    } else {
+        System.out.print("Enter index to delete: ");
+        k = sc.nextInt();
+
+        if (k < 0 || k >= count) {
+            System.out.println("Invalid index!");
+        } else {
+
+            element = a[k];
+
+            for (int i = k; i < count - 1; i++) {
+                a[i] = a[i + 1];
+            }
+
+            count--;
+
+            System.out.println("Deleted element: " + element);
+        }
+    }
+}
+
+    
+static void search() {
+
+    if (count == 0) {
+        System.out.println("Array is empty!");
+    } else {
+        System.out.print("Enter element to search: ");
+        element = sc.nextInt();
+
+        int found = 0;
+
+        for (int i = 0; i < count; i++) {
+
+            if (a[i] == element) {
+                System.out.println("Element found at index: " + i);
+                found = 1;
+            }
+        }
+
+        if (found == 0) {
+            System.out.println("Element not found!");
+        }
+    }
+}
+
+
+    static void display() {
+        if (count == 0) {
+                        System.out.println("Array is empty!");
+                    } else {
+                        System.out.println("Array elements are:");
+
+                        for (int i = 0; i < count; i++) {
+                            System.out.print(a[i] + " ");
+                        }
+
+                        System.out.println();
+                    }
+    }
+
+    public static void main(String[] args) {
+
+        System.out.print("Enter size of array: ");
+        n = sc.nextInt();
+
+        a = new int[n];
+
+        int choice;
+
+        do {
+            System.out.println("\n----- MENU -----");
+            System.out.println("1. Insert an element at kth index");
+            System.out.println("2. Delete an element from kth index");
+            System.out.println("3. Search an element");
+            System.out.println("4. Display all elements");
+            System.out.println("5. Exit");
+
+            System.out.print("Enter your choice: ");
+            choice = sc.nextInt();
+
+            switch (choice) {
+
+                case 1:
+                    insert();
+                    break;
+
+                case 2:
+                    delete();
+                    break;
+
+                case 3:
+                    search();
+                    break;
+
+                case 4:
+                    display();
+                    break;
+
+                case 5:
+                    System.out.println("Exit");
+                    break;
+
+                default:
+                    System.out.println("Invalid choice!");
+            }
+
+        } while (choice != 5);
+
+        sc.close();
+    }
+}
